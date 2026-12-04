@@ -1,4 +1,4 @@
-# 8-bit LPU Processor
+# 8-bit LPU
 
 A custom **8-bit Logic Processing Unit (LPU)** designed and implemented from scratch using **Verilog HDL**. The project focuses on understanding processor architecture, instruction execution, RTL design, and simulation-based verification.
 
