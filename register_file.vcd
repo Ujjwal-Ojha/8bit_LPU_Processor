@@ -1,0 +1,111 @@
+$date
+	Sun Oct 18 19:00:05 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module register_file_tb $end
+$var wire 8 ! read_data_b [7:0] $end
+$var wire 8 " read_data_a [7:0] $end
+$var reg 1 # clk $end
+$var reg 2 $ read_addr_a [1:0] $end
+$var reg 2 % read_addr_b [1:0] $end
+$var reg 1 & rst $end
+$var reg 2 ' write_addr [1:0] $end
+$var reg 8 ( write_data [7:0] $end
+$var reg 1 ) write_enable $end
+$scope module uut $end
+$var wire 1 # clk $end
+$var wire 2 * read_addr_a [1:0] $end
+$var wire 2 + read_addr_b [1:0] $end
+$var wire 8 , read_data_a [7:0] $end
+$var wire 8 - read_data_b [7:0] $end
+$var wire 1 & rst $end
+$var wire 2 . write_addr [1:0] $end
+$var wire 8 / write_data [7:0] $end
+$var wire 1 ) write_enable $end
+$var integer 32 0 i [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx 0
+b0 /
+b0 .
+bx -
+bx ,
+b0 +
+b0 *
+0)
+b0 (
+b0 '
+1&
+b0 %
+b0 $
+0#
+bx "
+bx !
+$end
+#5000
+b0 "
+b0 ,
+b0 !
+b0 -
+b100 0
+1#
+#10000
+0#
+b11001 (
+b11001 /
+1)
+0&
+#15000
+b11001 "
+b11001 ,
+b11001 !
+b11001 -
+1#
+#20000
+0#
+b110010 (
+b110010 /
+b1 '
+b1 .
+#25000
+1#
+#30000
+0#
+b110010 !
+b110010 -
+b1 %
+b1 +
+0)
+#35000
+1#
+#40000
+0#
+b1100100 (
+b1100100 /
+b10 '
+b10 .
+1)
+#45000
+1#
+#50000
+0#
+b1100100 "
+b1100100 ,
+b10 $
+b10 *
+0)
+#55000
+1#
+#60000
+0#

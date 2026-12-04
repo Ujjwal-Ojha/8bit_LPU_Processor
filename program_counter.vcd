@@ -1,0 +1,93 @@
+$date
+	Sun Oct 18 19:13:03 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module program_counter_tb $end
+$var wire 8 ! pc [7:0] $end
+$var reg 1 " clk $end
+$var reg 1 # pc_enable $end
+$var reg 1 $ pc_load $end
+$var reg 8 % pc_load_value [7:0] $end
+$var reg 1 & rst $end
+$scope module uut $end
+$var wire 1 " clk $end
+$var wire 1 # pc_enable $end
+$var wire 1 $ pc_load $end
+$var wire 8 ' pc_load_value [7:0] $end
+$var wire 1 & rst $end
+$var reg 8 ( pc [7:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx (
+b0 '
+1&
+b0 %
+0$
+0#
+0"
+bx !
+$end
+#5000
+b0 !
+b0 (
+1"
+#10000
+0"
+1#
+0&
+#15000
+b1 !
+b1 (
+1"
+#20000
+0"
+#25000
+b10 !
+b10 (
+1"
+#30000
+0"
+#35000
+b11 !
+b11 (
+1"
+#40000
+0"
+b110010 %
+b110010 '
+1$
+#45000
+b110010 !
+b110010 (
+1"
+#50000
+0"
+0$
+#55000
+b110011 !
+b110011 (
+1"
+#60000
+0"
+#65000
+b110100 !
+b110100 (
+1"
+#70000
+0"
+0#
+#75000
+1"
+#80000
+0"

@@ -1,0 +1,812 @@
+$date
+	Sun Oct 18 23:03:38 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module cpu_tb $end
+$var wire 8 ! r3 [7:0] $end
+$var wire 8 " r2 [7:0] $end
+$var wire 8 # r1 [7:0] $end
+$var wire 8 $ r0 [7:0] $end
+$var wire 8 % pc [7:0] $end
+$var wire 8 & memory_data_debug [7:0] $end
+$var wire 8 ' mem_128 [7:0] $end
+$var wire 16 ( instruction [15:0] $end
+$var wire 1 ) halted $end
+$var wire 8 * debug_write_data [7:0] $end
+$var wire 2 + debug_write_addr [1:0] $end
+$var wire 1 , debug_reg_write $end
+$var wire 8 - debug_reg_data_b [7:0] $end
+$var wire 8 . debug_reg_data_a [7:0] $end
+$var reg 1 / clk $end
+$var reg 1 0 rst $end
+$scope module uut $end
+$var wire 8 1 alu_input_a [7:0] $end
+$var wire 1 / clk $end
+$var wire 16 2 debug_instruction [15:0] $end
+$var wire 8 3 debug_mem_128 [7:0] $end
+$var wire 8 4 debug_memory_data [7:0] $end
+$var wire 8 5 debug_pc [7:0] $end
+$var wire 8 6 debug_r0 [7:0] $end
+$var wire 8 7 debug_r1 [7:0] $end
+$var wire 8 8 debug_r2 [7:0] $end
+$var wire 8 9 debug_r3 [7:0] $end
+$var wire 8 : debug_reg_data_a [7:0] $end
+$var wire 8 ; debug_reg_data_b [7:0] $end
+$var wire 1 , debug_reg_write $end
+$var wire 2 < debug_write_addr [1:0] $end
+$var wire 8 = debug_write_data [7:0] $end
+$var wire 8 > pc_load_value [7:0] $end
+$var wire 1 0 rst $end
+$var wire 1 ? zero_flag $end
+$var wire 8 @ write_data [7:0] $end
+$var wire 1 A reg_write $end
+$var wire 8 B reg_data_b [7:0] $end
+$var wire 8 C reg_data_a [7:0] $end
+$var wire 2 D reg_b [1:0] $end
+$var wire 2 E reg_a [1:0] $end
+$var wire 1 F pc_load $end
+$var wire 1 G pc_enable $end
+$var wire 8 H pc [7:0] $end
+$var wire 1 I overflow_flag $end
+$var wire 8 J operand [7:0] $end
+$var wire 4 K opcode [3:0] $end
+$var wire 1 L negative_flag $end
+$var wire 8 M memory_data [7:0] $end
+$var wire 1 N mem_write $end
+$var wire 1 O mem_read $end
+$var wire 1 P ir_load $end
+$var wire 16 Q instruction_from_memory [15:0] $end
+$var wire 16 R instruction [15:0] $end
+$var wire 1 ) halted $end
+$var wire 1 S flags_write $end
+$var wire 1 T carry_flag $end
+$var wire 1 U alu_zero $end
+$var wire 1 V alu_src_immediate $end
+$var wire 8 W alu_result [7:0] $end
+$var wire 1 X alu_overflow $end
+$var wire 4 Y alu_operation [3:0] $end
+$var wire 1 Z alu_negative $end
+$var wire 8 [ alu_input_b [7:0] $end
+$var wire 1 \ alu_carry $end
+$var reg 8 ] memory_data_reg [7:0] $end
+$scope module ALU $end
+$var wire 8 ^ a [7:0] $end
+$var wire 8 _ b [7:0] $end
+$var wire 4 ` alu_control [3:0] $end
+$var reg 1 \ carry $end
+$var reg 1 Z negative $end
+$var reg 1 X overflow $end
+$var reg 8 a result [7:0] $end
+$var reg 9 b temp [8:0] $end
+$var reg 1 U zero $end
+$upscope $end
+$scope module ALU_CONTROL $end
+$var wire 4 c opcode [3:0] $end
+$var reg 4 d alu_control [3:0] $end
+$upscope $end
+$scope module CONTROL $end
+$var wire 1 / clk $end
+$var wire 1 0 rst $end
+$var wire 1 ? zero_flag $end
+$var wire 4 e opcode [3:0] $end
+$var parameter 3 f DECODE $end
+$var parameter 3 g EXECUTE $end
+$var parameter 3 h FETCH $end
+$var parameter 3 i HALT $end
+$var parameter 3 j MEMORY $end
+$var parameter 3 k WRITEBACK $end
+$var reg 1 V alu_src_immediate $end
+$var reg 1 S flags_write $end
+$var reg 1 ) halted $end
+$var reg 1 P ir_load $end
+$var reg 1 O mem_read $end
+$var reg 1 N mem_write $end
+$var reg 3 l next_state [2:0] $end
+$var reg 1 G pc_enable $end
+$var reg 1 F pc_load $end
+$var reg 1 A reg_write $end
+$var reg 3 m state [2:0] $end
+$upscope $end
+$scope module DECODER $end
+$var wire 2 n reg_b [1:0] $end
+$var wire 2 o reg_a [1:0] $end
+$var wire 8 p operand [7:0] $end
+$var wire 4 q opcode [3:0] $end
+$var wire 16 r instruction [15:0] $end
+$upscope $end
+$scope module DMEM $end
+$var wire 8 s address [7:0] $end
+$var wire 1 / clk $end
+$var wire 1 O mem_read $end
+$var wire 1 N mem_write $end
+$var wire 1 0 rst $end
+$var wire 8 t write_data [7:0] $end
+$var reg 8 u read_data [7:0] $end
+$var integer 32 v i [31:0] $end
+$upscope $end
+$scope module FLAGS $end
+$var wire 1 \ carry_in $end
+$var wire 1 / clk $end
+$var wire 1 S enable $end
+$var wire 1 Z negative_in $end
+$var wire 1 X overflow_in $end
+$var wire 1 0 rst $end
+$var wire 1 U zero_in $end
+$var reg 1 T carry $end
+$var reg 1 L negative $end
+$var reg 1 I overflow $end
+$var reg 1 ? zero $end
+$upscope $end
+$scope module IMEM $end
+$var wire 16 w instruction [15:0] $end
+$var wire 8 x address [7:0] $end
+$var integer 32 y i [31:0] $end
+$upscope $end
+$scope module IR $end
+$var wire 1 / clk $end
+$var wire 16 z instruction_in [15:0] $end
+$var wire 1 P load_enable $end
+$var wire 1 0 rst $end
+$var reg 16 { instruction [15:0] $end
+$upscope $end
+$scope module PC $end
+$var wire 1 / clk $end
+$var wire 1 G pc_enable $end
+$var wire 1 F pc_load $end
+$var wire 8 | pc_load_value [7:0] $end
+$var wire 1 0 rst $end
+$var reg 8 } pc [7:0] $end
+$upscope $end
+$scope module REGFILE $end
+$var wire 1 / clk $end
+$var wire 2 ~ read_addr_a [1:0] $end
+$var wire 2 !" read_addr_b [1:0] $end
+$var wire 8 "" read_data_a [7:0] $end
+$var wire 8 #" read_data_b [7:0] $end
+$var wire 1 0 rst $end
+$var wire 2 $" write_addr [1:0] $end
+$var wire 8 %" write_data [7:0] $end
+$var wire 1 A write_enable $end
+$var integer 32 &" i [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 k
+b11 j
+b101 i
+b0 h
+b10 g
+b1 f
+$end
+#0
+$dumpvars
+bx &"
+bx %"
+bx $"
+bx #"
+bx ""
+bx !"
+bx ~
+bx }
+bx |
+bx {
+bx z
+b100000000 y
+bx x
+bx w
+bx v
+bx u
+bx t
+bx s
+bx r
+bx q
+bx p
+bx o
+bx n
+bx m
+bx l
+bx e
+bx d
+bx c
+bx b
+bx a
+bx `
+bx _
+bx ^
+bx ]
+x\
+bx [
+xZ
+bx Y
+xX
+bx W
+xV
+xU
+xT
+xS
+bx R
+bx Q
+xP
+xO
+xN
+bx M
+xL
+bx K
+bx J
+xI
+bx H
+xG
+xF
+bx E
+bx D
+bx C
+bx B
+xA
+bx @
+x?
+bx >
+bx =
+bx <
+bx ;
+bx :
+bx 9
+bx 8
+bx 7
+bx 6
+bx 5
+bx 4
+bx 3
+bx 2
+bx 1
+10
+0/
+bx .
+bx -
+x,
+bx +
+bx *
+x)
+bx (
+bx '
+bx &
+bx %
+bx $
+bx #
+bx "
+bx !
+$end
+#5000
+b0 *
+b0 =
+b0 @
+b0 %"
+0Z
+1U
+b0 b
+0X
+0\
+b0 W
+b0 a
+b1111 Y
+b1111 `
+b1111 d
+b0 [
+b0 _
+b0 >
+b0 |
+b0 J
+b0 p
+b0 s
+b0 -
+b0 ;
+b0 B
+b0 #"
+b0 D
+b0 n
+b0 !"
+b0 .
+b0 :
+b0 1
+b0 ^
+b0 C
+b0 t
+b0 ""
+b0 +
+b0 <
+b0 E
+b0 o
+b0 ~
+b0 $"
+b0 K
+b0 c
+b0 e
+b0 q
+b0 M
+b0 u
+0)
+0V
+0S
+0N
+0O
+0,
+0A
+0F
+1G
+1P
+b1 l
+b0 Q
+b0 w
+b0 z
+b0 %
+b0 5
+b0 H
+b0 x
+b0 }
+b0 (
+b0 2
+b0 R
+b0 r
+b0 {
+b0 !
+b0 9
+b0 "
+b0 8
+b0 #
+b0 7
+b0 $
+b0 6
+0I
+0L
+0T
+0?
+b0 '
+b0 3
+b0 m
+b0 &
+b0 4
+b0 ]
+b100 &"
+b100000000 v
+1/
+#10000
+0/
+#12000
+00
+#15000
+0G
+0P
+b10 l
+b1 m
+b10010000101010 Q
+b10010000101010 w
+b10010000101010 z
+b1 %
+b1 5
+b1 H
+b1 x
+b1 }
+1/
+#20000
+0/
+#25000
+b0 l
+b10 m
+1/
+#30000
+0/
+#35000
+1G
+1P
+b1 l
+b0 m
+1/
+#40000
+0/
+#45000
+b101010 *
+b101010 =
+b101010 @
+b101010 %"
+b101010 >
+b101010 |
+b101010 J
+b101010 p
+b101010 s
+b1 +
+b1 <
+b1 E
+b1 o
+b1 ~
+b1 $"
+b10 K
+b10 c
+b10 e
+b10 q
+0G
+0P
+b10 l
+b1000100000000 Q
+b1000100000000 w
+b1000100000000 z
+b10 %
+b10 5
+b10 H
+b10 x
+b10 }
+b10010000101010 (
+b10010000101010 2
+b10010000101010 R
+b10010000101010 r
+b10010000101010 {
+b1 m
+1/
+#50000
+0/
+#55000
+b101010 [
+b101010 _
+1V
+b100 l
+b10 m
+1/
+#60000
+0/
+#65000
+b0 [
+b0 _
+1,
+1A
+0V
+b0 l
+b100 m
+1/
+#70000
+0/
+#75000
+1G
+1P
+0,
+0A
+b1 l
+b0 m
+b101010 .
+b101010 :
+b101010 1
+b101010 ^
+b101010 C
+b101010 t
+b101010 ""
+b101010 #
+b101010 7
+1/
+#80000
+0/
+#85000
+b101010 [
+b101010 _
+b0 >
+b0 |
+b0 J
+b0 p
+b0 s
+b101010 -
+b101010 ;
+b101010 B
+b101010 #"
+b1 D
+b1 n
+b1 !"
+b0 .
+b0 :
+b0 1
+b0 ^
+b0 C
+b0 t
+b0 ""
+b0 +
+b0 <
+b0 E
+b0 o
+b0 ~
+b0 $"
+b1 K
+b1 c
+b1 e
+b1 q
+0G
+0P
+b10 l
+b10100001100011 Q
+b10100001100011 w
+b10100001100011 z
+b11 %
+b11 5
+b11 H
+b11 x
+b11 }
+b1000100000000 (
+b1000100000000 2
+b1000100000000 R
+b1000100000000 r
+b1000100000000 {
+b1 m
+1/
+#90000
+0/
+#95000
+b100 l
+b10 m
+1/
+#100000
+0/
+#105000
+1,
+1A
+b0 l
+b100 m
+1/
+#110000
+0/
+#115000
+1G
+1P
+0,
+0A
+b1 l
+b0 m
+b101010 .
+b101010 :
+b101010 1
+b101010 ^
+b101010 C
+b101010 t
+b101010 ""
+b101010 $
+b101010 6
+1/
+#120000
+0/
+#125000
+b1100011 *
+b1100011 =
+b1100011 @
+b1100011 %"
+b1100011 >
+b1100011 |
+b1100011 J
+b1100011 p
+b1100011 s
+b0 D
+b0 n
+b0 !"
+b0 .
+b0 :
+b0 1
+b0 ^
+b0 C
+b0 t
+b0 ""
+b10 +
+b10 <
+b10 E
+b10 o
+b10 ~
+b10 $"
+b10 K
+b10 c
+b10 e
+b10 q
+0G
+0P
+b10 l
+b1111000000000 Q
+b1111000000000 w
+b1111000000000 z
+b100 %
+b100 5
+b100 H
+b100 x
+b100 }
+b10100001100011 (
+b10100001100011 2
+b10100001100011 R
+b10100001100011 r
+b10100001100011 {
+b1 m
+1/
+#130000
+0/
+#135000
+b1100011 [
+b1100011 _
+1V
+b100 l
+b10 m
+1/
+#140000
+0/
+#145000
+b101010 [
+b101010 _
+1,
+1A
+0V
+b0 l
+b100 m
+1/
+#150000
+0/
+#155000
+1G
+1P
+0,
+0A
+b1 l
+b0 m
+b1100011 .
+b1100011 :
+b1100011 1
+b1100011 ^
+b1100011 C
+b1100011 t
+b1100011 ""
+b1100011 "
+b1100011 8
+1/
+#160000
+0/
+#165000
+b1100011 [
+b1100011 _
+b0 >
+b0 |
+b0 J
+b0 p
+b0 s
+b1100011 -
+b1100011 ;
+b1100011 B
+b1100011 #"
+b10 D
+b10 n
+b10 !"
+b0 .
+b0 :
+b0 1
+b0 ^
+b0 C
+b0 t
+b0 ""
+b11 +
+b11 <
+b11 E
+b11 o
+b11 ~
+b11 $"
+b1 K
+b1 c
+b1 e
+b1 q
+0G
+0P
+b10 l
+b1111000000000000 Q
+b1111000000000000 w
+b1111000000000000 z
+b101 %
+b101 5
+b101 H
+b101 x
+b101 }
+b1111000000000 (
+b1111000000000 2
+b1111000000000 R
+b1111000000000 r
+b1111000000000 {
+b1 m
+1/
+#170000
+0/
+#175000
+b100 l
+b10 m
+1/
+#180000
+0/
+#185000
+1,
+1A
+b0 l
+b100 m
+1/
+#190000
+0/
+#195000
+1G
+1P
+0,
+0A
+b1 l
+b0 m
+b1100011 .
+b1100011 :
+b1100011 1
+b1100011 ^
+b1100011 C
+b1100011 t
+b1100011 ""
+b1100011 !
+b1100011 9
+1/
+#200000
+0/
+#205000
+b101010 [
+b101010 _
+b0 *
+b0 =
+b0 @
+b0 %"
+b101010 -
+b101010 ;
+b101010 B
+b101010 #"
+b0 D
+b0 n
+b0 !"
+b101010 .
+b101010 :
+b101010 1
+b101010 ^
+b101010 C
+b101010 t
+b101010 ""
+b0 +
+b0 <
+b0 E
+b0 o
+b0 ~
+b0 $"
+b1111 K
+b1111 c
+b1111 e
+b1111 q
+0G
+0P
+b10 l
+b0 Q
+b0 w
+b0 z
+b110 %
+b110 5
+b110 H
+b110 x
+b110 }
+b1111000000000000 (
+b1111000000000000 2
+b1111000000000000 R
+b1111000000000000 r
+b1111000000000000 {
+b1 m
+1/
+#210000
+0/
+#215000
+1)
+b101 l
+b10 m
+1/
+#220000
+0/
+#225000
+1)
+b101 m
+1/
